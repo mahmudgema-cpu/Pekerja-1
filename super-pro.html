@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Video Generator Super Pro</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg,#090e23,#25134b);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 680px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #ffffff12;
+  border: 1px solid #ffffff30;
+  border-radius: 20px;
+}
+
+h1, .subtitle { text-align: center; }
+
+h1 { font-size: 28px; }
+
+.subtitle { color: #cbd5e1; }
+
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+textarea, select {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid #64748b;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #fff;
+  color: #111827;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #8b5cf6;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { background: #7c3aed; }
+
+button:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+.secondary { background: #334155; }
+
+#hasil {
+  margin-top: 20px;
+  padding: 16px;
+  background: #0f172a;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.note {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+<main class="app">
+  <h1>🎬 AI Video Super Pro</h1>
+  <p class="subtitle">
+    Dari ide sederhana menjadi prompt video keren!
+  </p>
+
+  <label for="ide">✍️ Ide video</label>
+  <textarea id="ide"
+    placeholder="Contoh: Naga terbang di atas Jakarta"></textarea>
+
+  <label for="gaya">🎨 Gaya video</label>
+  <select id="gaya">
+    <option value="realistic cinematic">Realistis</option>
+    <option value="anime animation">Anime</option>
+    <option value="3D cartoon animation">Kartun 3D</option>
+    <option value="epic cinematic movie">Sinematik</option>
+  </select>
+
+  <label for="format">📱 Format video</label>
+  <select id="format">
+    <option value="9:16">Vertikal 9:16</option>
+    <option value="16:9">Horizontal 16:9</option>
+    <option value="1:1">Persegi 1:1</option>
+  </select>
+
+  <button id="buat">✨ Buat Prompt Otomatis</button>
+  <button id="salin" class="secondary">📋 Salin Prompt</button>
+  <button id="suara" class="secondary">🎙️ Putar Narator</button>
+  <button id="stop" class="secondary">⏹️ Hentikan Narator</button>
+  <button id="video">🎬 Buka Pembuat Video</button>
+
+  <div id="hasil" aria-live="polite">
+    Prompt video akan muncul di sini.
+  </div>
+
+  <p class="note">
+    Versi gratis: gunakan prompt di VidoGrid.
+    Narator menggunakan suara yang tersedia di browser.
+    Jangan memasukkan API Key ke halaman ini.
+  </p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let promptVideo = "";
+
