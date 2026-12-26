@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Video Generator Super Pro V3</title>
+<title>AI Video Generator Super Pro V4</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -90,8 +90,10 @@ small { color: #cbd5e1; }
 <body>
 <main class="app">
 
-<h1>🎬 AI Video Super Pro V3</h1>
-<p class="subtitle">Cerita, narasi, dan prompt video</p>
+<h1>🎬 AI Video Super Pro V4</h1>
+<p class="subtitle">
+Cerita, narasi, prompt video, dan download teks
+</p>
 
 <label for="ide">✍️ Ide video</label>
 <textarea id="ide"
@@ -114,8 +116,17 @@ placeholder="Contoh: Seekor kucing menjadi astronot"></textarea>
 
 <button id="buatCerita">📖 Buat Cerita Otomatis</button>
 <button id="buatPrompt">🎬 Buat Prompt Video</button>
+
 <button id="salinCerita" class="secondary">📋 Salin Cerita</button>
 <button id="salinPrompt" class="secondary">📋 Salin Prompt</button>
+
+<button id="downloadCerita" class="secondary">
+💾 Download Cerita TXT
+</button>
+
+<button id="downloadNarasi" class="secondary">
+💾 Download Narasi TXT
+</button>
 
 <h2>📖 Hasil Cerita</h2>
 <div id="cerita" class="box" aria-live="polite">
@@ -162,10 +173,9 @@ Status narator: siap diuji.
 </div>
 
 <p><small>
-Cerita dibuat menggunakan template otomatis,
-belum menggunakan AI generatif.
+Cerita menggunakan template otomatis.
 Narator memakai suara browser.
-Fitur MP3 dan pembuatan video langsung belum tersedia.
+Download saat ini berupa teks TXT, bukan MP3.
 </small></p>
 
 </main>
@@ -248,6 +258,30 @@ async function salin(teks) {
   } catch {
     alert("Silakan salin teks secara manual.");
   }
+}
+
+function downloadTXT(namaFile, isi) {
+  if (!isi) {
+    alert("Buat cerita terlebih dahulu.");
+    return;
+  }
+
+  const blob = new Blob(
+    [isi],
+    { type: "text/plain;charset=utf-8" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = namaFile;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function loadVoices() {
@@ -344,6 +378,14 @@ $("salinCerita").addEventListener("click", () => {
 
 $("salinPrompt").addEventListener("click", () => {
   salin(promptFinal);
+});
+
+$("downloadCerita").addEventListener("click", () => {
+  downloadTXT("cerita-video.txt", ceritaFinal);
+});
+
+$("downloadNarasi").addEventListener("click", () => {
+  downloadTXT("narasi-video.txt", narasiFinal);
 });
 
 $("muatSuara").addEventListener("click", loadVoices);
