@@ -4,15 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Video Generator Super Pro V2</title>
+
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   padding: 20px;
-  background: linear-gradient(135deg,#090e23,#25134b);
-  color: white;
   font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(135deg,#090e23,#25134b);
+  min-height: 100vh;
 }
 
 .app {
@@ -36,13 +38,13 @@ textarea, select, input {
   width: 100%;
   padding: 12px;
   margin-top: 8px;
-  border-radius: 8px;
   border: none;
+  border-radius: 8px;
   font-size: 16px;
 }
 
 textarea {
-  height: 120px;
+  min-height: 120px;
   resize: vertical;
 }
 
@@ -50,11 +52,12 @@ button {
   width: 100%;
   padding: 14px;
   margin-top: 12px;
-  background: #8b5cf6;
-  color: white;
   border: none;
   border-radius: 10px;
+  background: #8b5cf6;
+  color: white;
   font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
 }
 
@@ -94,313 +97,224 @@ placeholder="Contoh: Naga terbang di atas Jakarta"></textarea>
 
 <label for="format">📱 Format video</label>
 <select id="format">
-<option value="9:16">Vertikal<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Video Generator Super Pro V2</title>
-
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  color: white;
-  background: linear-gradient(135deg,#090e23,#25134b);
-  min-height: 100vh;
-}
-
-.app {
-  max-width: 680px;
-  margin: 25px auto;
-  padding: 25px;
-  background: #ffffff12;
-  border: 1px solid #ffffff30;
-  border-radius: 20px;
-}
-
-h1, .subtitle { text-align: center; }
-.subtitle { color: #cbd5e1; }
-
-label {
-  display: block;
-  margin-top: 18px;
-  font-weight: bold;
-}
-
-textarea, select, input {
-  width: 100%;
-  margin-top: 8px;
-  padding: 12px;
-  border: 1px solid #94a3b8;
-  border-radius: 10px;
-  font-size: 16px;
-}
-
-textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-input[type="range"] {
-  padding: 0;
-  accent-color: #a78bfa;
-}
-
-button {
-  width: 100%;
-  margin-top: 12px;
-  padding: 14px;
-  border: none;
-  border-radius: 10px;
-  background: #8b5cf6;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover { background: #7c3aed; }
-.secondary { background: #334155; }
-
-button:focus-visible,
-textarea:focus-visible,
-select:focus-visible,
-input:focus-visible {
-  outline: 3px solid #facc15;
-  outline-offset: 2px;
-}
-
-#hasil, #status {
-  margin-top: 20px;
-  padding: 15px;
-  background: #0f172a;
-  border-radius: 10px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.6;
-}
-
-.note {
-  font-size: 13px;
-  color: #cbd5e1;
-  line-height: 1.6;
-}
-</style>
-</head>
-
-<body>
-<main class="app">
-
-<h1>🎬 AI Video Super Pro V2</h1>
-<p class="subtitle">Prompt video dan narator multibahasa</p>
-
-<label for="ide">✍️ Ide video atau teks narasi</label>
-<textarea id="ide"
-placeholder="Contoh: Naga terbang di atas Jakarta"></textarea>
-
-<label for="gaya">🎨 Gaya video</label>
-<select id="gaya">
-  <option value="realistic cinematic">Realistis</option>
-  <option value="anime animation">Anime</option>
-  <option value="3D cartoon animation">Kartun 3D</option>
-  <option value="epic cinematic movie">Sinematik</option>
-</select>
-
-<label for="format">📱 Format video</label>
-<select id="format">
-  <option value="9:16">Vertikal 9:16</option>
-  <option value="16:9">Horizontal 16:9</option>
-  <option value="1:1">Persegi 1:1</option>
+<option value="9:16">Vertikal 9:16</option>
+<option value="16:9">Horizontal 16:9</option>
+<option value="1:1">Persegi 1:1</option>
 </select>
 
 <button id="buat">✨ Buat Prompt Video</button>
 <button id="salin" class="secondary">📋 Salin Prompt</button>
 
-<h2>🎙️ Pengaturan Narator</h2>
+<h2>🎙️ Narator</h2>
 
-<label for="bahasa">🌍 Bahasa narator</label>
+<label for="bahasa">🌍 Bahasa</label>
 <select id="bahasa">
-  <option value="id-ID">Bahasa Indonesia</option>
-  <option value="en-US">English</option>
+<option value="id-ID">Indonesia</option>
+<option value="en-US">English</option>
 </select>
 
-<label for="pilihanSuara">🗣️ Pilihan suara</label>
+<label for="pilihanSuara">🗣️ Pilihan Suara</label>
 <select id="pilihanSuara">
-  <option value="">Suara otomatis</option>
+<option value="">Otomatis</option>
 </select>
 
-<button id="muatSuara" class="secondary">
-  🔄 Muat Daftar Suara
-</button>
+<button id="muatSuara" class="secondary">🔄 Muat Suara</button>
 
-<label for="kecepatan">
-  ⚡ Kecepatan: <span id="nilaiKecepatan">1.0</span>x
-</label>
-<input
-  id="kecepatan"
-  type="range"
-  min="0.5"
-  max="2"
-  step="0.1"
-  value="1"
->
+<label for="kecepatan">⚡ Kecepatan Narator</label>
+<input id="kecepatan" type="range"
+min="0.5" max="2" step="0.1" value="1">
 
 <button id="tes" class="secondary">🔊 Tes Suara</button>
 <button id="suara">🎙️ Putar Narator</button>
-<button id="stop" class="secondary">⏹️ Hentikan Narator</button>
+<button id="stop" class="secondary">⏹️ Hentikan</button>
 
 <button id="video">🎬 Buka Pembuat Video</button>
 
 <div id="hasil" aria-live="polite">
-Prompt video akan muncul di sini.
+Prompt akan muncul di sini.
 </div>
 
 <div id="status" role="status" aria-live="polite">
 Status narator: siap diuji.
 </div>
 
-<p class="note">
-Narator menggunakan fitur suara browser.
-Pilihan suara bergantung pada perangkat dan browser.
-Versi ini belum mendukung ekspor MP3 atau
-pembuatan video langsung.
-</p>
+<p><small>
+Narator menggunakan suara browser.
+Fitur download MP3 belum tersedia.
+</small></p>
 
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
-
 let promptVideo = "";
-let daftarSuara = [];
-let ucapanAktif = null;
+let voices = [];
+let activeUtterance = null;
 
-function tampilStatus(teks) {
+function status(teks) {
   $("status").textContent = teks;
 }
 
-function muatDaftarSuara() {
+function loadVoices() {
   if (!("speechSynthesis" in window)) {
-    tampilStatus("Browser tidak mendukung narator.");
+    status("Browser tidak mendukung narator.");
     return;
   }
 
-  daftarSuara = speechSynthesis.getVoices();
+  voices = window.speechSynthesis.getVoices();
 
-  const pilihan = $("pilihanSuara");
+  const select = $("pilihanSuara");
   const bahasa = $("bahasa").value;
-  const sebelumnya = pilihan.value;
 
-  pilihan.innerHTML = "";
+  select.innerHTML = "";
 
   const otomatis = document.createElement("option");
   otomatis.value = "";
-  otomatis.textContent = "Suara otomatis";
-  pilihan.appendChild(otomatis);
+  otomatis.textContent = "Otomatis";
+  select.appendChild(otomatis);
 
-  daftarSuara.forEach((suara, index) => {
-    if (suara.lang.toLowerCase().startsWith(
+  voices.forEach((voice, index) => {
+    if (voice.lang.toLowerCase().startsWith(
       bahasa.substring(0, 2).toLowerCase()
     )) {
       const option = document.createElement("option");
       option.value = String(index);
-      option.textContent =
-        suara.name + " (" + suara.lang + ")";
-      pilihan.appendChild(option);
+      option.textContent = voice.name;
+      select.appendChild(option);
     }
   });
 
-  if ([...pilihan.options].some(
-    option => option.value === sebelumnya
-  )) {
-    pilihan.value = sebelumnya;
-  }
-
-  if (pilihan.options.length === 1) {
-    tampilStatus(
-      "Belum ditemukan suara untuk bahasa ini. " +
-      "Coba Muat Daftar Suara atau gunakan bahasa lain."
-    );
-  } else {
-    tampilStatus(
-      "✅ Ditemukan " +
-      (pilihan.options.length - 1) +
-      " pilihan suara."
-    );
-  }
+  status(
+    "✅ Daftar suara dimuat: " +
+    (select.options.length - 1) +
+    " pilihan."
+  );
 }
 
-function bicara(teks) {
-  if (!teks.trim()) {
-    tampilStatus("⚠️ Masukkan teks terlebih dahulu.");
+function speakText(teks) {
+  if (!("speechSynthesis" in window)) {
+    status("Browser tidak mendukung suara.");
     return;
   }
 
-  if (!("speechSynthesis" in window)) {
-    tampilStatus("Browser tidak mendukung narator.");
+  if (!teks.trim()) {
+    status("Masukkan teks terlebih dahulu.");
     return;
   }
 
   const synth = window.speechSynthesis;
   synth.cancel();
 
-  const ucapan = new SpeechSynthesisUtterance(teks);
-  ucapanAktif = ucapan;
+  const utterance = new SpeechSynthesisUtterance(teks);
+  activeUtterance = utterance;
 
-  ucapan.lang = $("bahasa").value;
-  ucapan.rate = Number($("kecepatan").value);
-  ucapan.pitch = 1;
-  ucapan.volume = 1;
+  utterance.lang = $("bahasa").value;
+  utterance.rate = Number($("kecepatan").value);
+  utterance.volume = 1;
+  utterance.pitch = 1;
 
-  const index = $("pilihanSuara").value;
+  const selectedIndex = $("pilihanSuara").value;
 
-  if (index !== "" && daftarSuara[Number(index)]) {
-    ucapan.voice = daftarSuara[Number(index)];
-  } else {
-    const cocok = daftarSuara.find(
-      suara => suara.lang.toLowerCase().startsWith(
-        ucapan.lang.substring(0, 2).toLowerCase()
-      )
-    );
-
-    if (cocok) {
-      ucapan.voice = cocok;
-    }
+  if (selectedIndex !== "" && voices[Number(selectedIndex)]) {
+    utterance.voice = voices[Number(selectedIndex)];
   }
 
-  ucapan.onstart = () => {
-    tampilStatus("🔊 Narator sedang berbicara.");
+  utterance.onstart = () => {
+    status("🔊 Narator sedang berbicara.");
   };
 
-  ucapan.onend = () => {
-    tampilStatus("✅ Narator selesai.");
-    ucapanAktif = null;
+  utterance.onend = () => {
+    status("✅ Narator selesai.");
+    activeUtterance = null;
   };
 
-  ucapan.onerror = event => {
+  utterance.onerror = event => {
     if (event.error !== "canceled" &&
         event.error !== "interrupted") {
-      tampilStatus("❌ Narator gagal: " + event.error);
+      status("❌ Narator gagal: " + event.error);
     }
-    ucapanAktif = null;
+    activeUtterance = null;
   };
 
-  tampilStatus("⏳ Memulai narator...");
-  synth.speak(ucapan);
+  status("⏳ Memulai narator...");
+  synth.speak(utterance);
 }
 
 $("buat").addEventListener("click", () => {
   const ide = $("ide").value.trim();
 
   if (!ide) {
-    promptVideo = "";
     $("hasil").textContent = "Masukkan ide video dahulu.";
     return;
   }
 
   promptVideo =
-    ide
+    ide +
+    ". Visual style: " + $("gaya").value +
+    ". Aspect ratio: " + $("format").value +
+    ". Natural lighting, detailed environment, " +
+    "smooth camera movement.";
+
+  $("hasil").textContent = promptVideo;
+});
+
+$("salin").addEventListener("click", async () => {
+  if (!promptVideo) {
+    alert("Buat prompt terlebih dahulu.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(promptVideo);
+    alert("✅ Prompt berhasil disalin!");
+  } catch {
+    alert("Silakan salin prompt secara manual.");
+  }
+});
+
+$("muatSuara").addEventListener("click", loadVoices);
+$("bahasa").addEventListener("change", loadVoices);
+
+$("tes").addEventListener("click", () => {
+  const teks = $("bahasa").value === "id-ID"
+    ? "Halo, ini tes suara narator."
+    : "Hello, this is a voice test.";
+
+  speakText(teks);
+});
+
+$("suara").addEventListener("click", () => {
+  speakText($("ide").value);
+});
+
+$("stop").addEventListener("click", () => {
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  activeUtterance = null;
+  status("⏹️ Narator dihentikan.");
+});
+
+$("video").addEventListener("click", () => {
+  window.open(
+    "https://vidogrid.ai/app/video-gen/grok",
+    "_blank",
+    "noopener,noreferrer"
+  );
+});
+
+if ("speechSynthesis" in window) {
+  speechSynthesis.addEventListener(
+    "voiceschanged",
+    loadVoices
+  );
+
+  loadVoices();
+} else {
+  status("Browser tidak mendukung narator.");
+}
+</script>
+
+</body>
+</html>
