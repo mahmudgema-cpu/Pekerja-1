@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <title>AI Video Generator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #101020;
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #202035;
+      padding: 25px;
+      border-radius: 15px;
+    }
+
+    textarea, select, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      background: #7c3aed;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #6d28d9;
+    }
+
+    #hasil {
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>🎬 AI Video Generator</h1>
+    <p>Buat video dari imajinasimu!</p>
+
+    <textarea
+      id="prompt"
+      placeholder="Contoh: Naga terbang di atas kota futuristik">
+    </textarea>
+
+    <select id="gaya">
+      <option value="Realistis">Realistis</option>
+      <option value="Anime">Anime</option>
+      <option value="Kartun">Kartun</option>
+      <option value="Sinematik">Sinematik</option>
+    </select>
+
+    <select id="format">
+      <option value="9:16">Vertikal 9:16</option>
+      <option value="16:9">Horizontal 16:9</option>
+    </select>
+
+    <button onclick="buatVideo()">
+      🎬 Buat Video
+    </button>
+
+    <div id="hasil" aria-live="polite"></div>
+  </div>
+
+  <script>
+    function buatVideo() {
+      const prompt = document.getElementById("prompt").value.trim();
+      const gaya = document.getElementById("gaya").value;
+      const format = document.getElementById("format").value;
+      const hasil = document.getElementById("hasil");
+
+      if (!prompt) {
+        hasil.textContent = "⚠️ Masukkan deskripsi video terlebih dahulu.";
+        return;
+      }
+
+      hasil.textContent =
+        "✅ Perintah diterima!\n" +
+        "Deskripsi: " + prompt + "\n" +
+        "Gaya: " + gaya + "\n" +
+        "Format: " + format + "\n\n" +
+        "API pembuat video belum terhubung.";
+
+      hasil.style.whiteSpace = "pre-line";
+    }
+  </script>
+
+</body>
+</html>
