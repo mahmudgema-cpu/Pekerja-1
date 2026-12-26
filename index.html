@@ -1,113 +1,182 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-  <title>AI Video Generator</title>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #101020;
-      color: white;
-      text-align: center;
-      padding: 30px 15px;
-    }
+<title>AI Video Generator Pro</title>
 
-    .container {
-      max-width: 500px;
-      margin: auto;
-      background: #202035;
-      padding: 25px;
-      border-radius: 15px;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    textarea, select, button {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px;
-      margin-top: 15px;
-      border-radius: 8px;
-      border: none;
-      font-size: 16px;
-    }
+body {
+  background: #0f1020;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  margin: 0;
+}
 
-    textarea {
-      height: 120px;
-      resize: vertical;
-    }
+.container {
+  max-width: 600px;
+  margin: 30px auto;
+  background: #1e2035;
+  padding: 25px;
+  border-radius: 16px;
+}
 
-    button {
-      background: #7c3aed;
-      color: white;
-      cursor: pointer;
-      font-weight: bold;
-    }
+h1, p {
+  text-align: center;
+}
 
-    button:hover {
-      background: #6d28d9;
-    }
+textarea, select, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
 
-    #hasil {
-      margin-top: 20px;
-      line-height: 1.6;
-    }
-  </style>
+textarea {
+  height: 130px;
+  resize: vertical;
+}
+
+button {
+  background: #7c3aed;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #6d28d9;
+}
+
+#hasil {
+  margin-top: 20px;
+  padding: 15px;
+  background: #111827;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+small {
+  color: #cbd5e1;
+}
+</style>
 </head>
 
 <body>
 
-  <div class="container">
-    <h1>🎬 AI Video Generator</h1>
-    <p>Buat video dari imajinasimu!</p>
+<div class="container">
 
-    <textarea
-      id="prompt"
-      placeholder="Contoh: Naga terbang di atas kota futuristik">
-    </textarea>
+<h1>🎬 AI Video Generator Pro</h1>
 
-    <select id="gaya">
-      <option value="Realistis">Realistis</option>
-      <option value="Anime">Anime</option>
-      <option value="Kartun">Kartun</option>
-      <option value="Sinematik">Sinematik</option>
-    </select>
+<p>Buat video AI dari imajinasimu!</p>
 
-    <select id="format">
-      <option value="9:16">Vertikal 9:16</option>
-      <option value="16:9">Horizontal 16:9</option>
-    </select>
+<textarea id="prompt"
+placeholder="Contoh: Kucing mengendarai motor di Jakarta"></textarea>
 
-    <button onclick="buatVideo()">
-      🎬 Buat Video
-    </button>
+<select id="gaya">
+<option value="realistic cinematic">🎥 Realistis</option>
+<option value="anime style">🎨 Anime</option>
+<option value="3D cartoon animation">🐱 Kartun</option>
+<option value="cinematic movie style">🎬 Sinematik</option>
+</select>
 
-    <div id="hasil" aria-live="polite"></div>
-  </div>
+<select id="format">
+<option value="9:16">📱 Vertikal 9:16</option>
+<option value="16:9">🖥️ Horizontal 16:9</option>
+<option value="1:1">⬜ Persegi 1:1</option>
+</select>
 
-  <script>
-    function buatVideo() {
-      const prompt = document.getElementById("prompt").value.trim();
-      const gaya = document.getElementById("gaya").value;
-      const format = document.getElementById("format").value;
-      const hasil = document.getElementById("hasil");
+<button onclick="buatPrompt()">
+✨ Siapkan Prompt Video
+</button>
 
-      if (!prompt) {
-        hasil.textContent = "⚠️ Masukkan deskripsi video terlebih dahulu.";
-        return;
-      }
+<button onclick="salinPrompt()">
+📋 Salin Prompt
+</button>
 
-      hasil.textContent =
-        "✅ Perintah diterima!\n" +
-        "Deskripsi: " + prompt + "\n" +
-        "Gaya: " + gaya + "\n" +
-        "Format: " + format + "\n\n" +
-        "API pembuat video belum terhubung.";
+<button onclick="bukaVideo()">
+🎬 Buka AI Video Gratis
+</button>
 
-      hasil.style.whiteSpace = "pre-line";
-    }
-  </script>
+<div id="hasil" aria-live="polite">
+Prompt video akan muncul di sini.
+</div>
+
+<p>
+<small>
+Versi gratis: salin prompt, lalu gunakan
+VidoGrid untuk membuat video.
+</small>
+</p>
+
+</div>
+
+<script>
+let promptFinal = "";
+
+function buatPrompt() {
+  const prompt = document
+    .getElementById("prompt").value.trim();
+
+  const gaya = document
+    .getElementById("gaya").value;
+
+  const format = document
+    .getElementById("format").value;
+
+  const hasil = document.getElementById("hasil");
+
+  if (!prompt) {
+    promptFinal = "";
+    hasil.textContent =
+      "⚠️ Masukkan deskripsi video dahulu.";
+    return;
+  }
+
+  promptFinal =
+    prompt +
+    ". Visual style: " + gaya +
+    ". Aspect ratio: " + format +
+    ". Smooth camera movement, detailed scene.";
+
+  hasil.textContent = promptFinal;
+}
+
+async function salinPrompt() {
+  if (!promptFinal) {
+    alert("Siapkan prompt terlebih dahulu.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(promptFinal);
+    alert("✅ Prompt berhasil disalin!");
+  } catch (error) {
+    alert(
+      "Tidak bisa menyalin otomatis. " +
+      "Silakan pilih dan salin teks hasil."
+    );
+  }
+}
+
+function bukaVideo() {
+  window.open(
+    "https://vidogrid.ai/app/video-gen/grok",
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+</script>
 
 </body>
 </html>
