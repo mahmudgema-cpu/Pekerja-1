@@ -432,5 +432,94 @@ if ("speechSynthesis" in window) {
 }
 </script>
 
-</body>
+<section style="
+  max-width:720px;
+  margin:20px auto;
+  padding:25px;
+  background:#1e2035;
+  color:white;
+  border-radius:18px;
+  font-family:Arial,sans-serif;
+">
+
+  <h2>🎙️ TTS Gratis Tanpa API</h2>
+
+  <p>
+    Buat cerita terlebih dahulu,
+    lalu pilih cara menghasilkan suara.
+  </p>
+
+  <button type="button" id="salinNarasiV5">
+    📋 Salin Teks Narasi
+  </button>
+
+  <button type="button" id="ttsOnlineV5">
+    🌐 Buka TTS Online Gratis
+  </button>
+
+  <button type="button" id="ttsLokalV5">
+    💻 Panduan TTS Lokal Windows
+  </button>
+
+  <p id="infoTTSV5" aria-live="polite"
+     style="line-height:1.6">
+    Pilih salah satu tombol di atas.
+  </p>
+
+</section>
+
+<script>
+(function () {
+  const info = document.getElementById("infoTTSV5");
+
+  document.getElementById("salinNarasiV5")
+    .addEventListener("click", async function () {
+
+      const teks = document
+        .getElementById("narasi")
+        .textContent.trim();
+
+      if (!teks ||
+          teks === "Narasi akan muncul di sini.") {
+        info.textContent =
+          "⚠️ Klik Buat Cerita Otomatis dahulu.";
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(teks);
+        info.textContent =
+          "✅ Narasi berhasil disalin!";
+      } catch {
+        info.textContent =
+          "⚠️ Salin teks narasi secara manual.";
+      }
+    });
+
+  document.getElementById("ttsOnlineV5")
+    .addEventListener("click", function () {
+
+      window.open(
+        "https://ttsmaker.com/id",
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+      info.textContent =
+        "Tempel narasi di TTSMaker, " +
+        "pilih suara Indonesia, lalu buat audio.";
+    });
+
+  document.getElementById("ttsLokalV5")
+    .addEventListener("click", function () {
+
+      info.textContent =
+        "Untuk TTS lokal Windows, kamu bisa " +
+        "menggunakan Balabolka. " +
+        "Buka file narasi-video.txt, " +
+        "pilih suara yang tersedia, " +
+        "lalu simpan hasilnya sebagai audio.";
+    });
+})();
+</script></body>
 </html>
